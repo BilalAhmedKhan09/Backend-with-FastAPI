@@ -1,5 +1,6 @@
 from typing import Any
 from fastapi import FastAPI, HTTPException, status
+<<<<<<< Updated upstream
 from pydantic import BaseModel,Field
 from .models import ShipmentCreate, ShipmentRead, ShipmentUpdate
 from .database import Database
@@ -34,3 +35,20 @@ def delete_shipment(id: int) -> dict[str, str]:
                             details="No such item exists")
     else:
         return {"detail": f"Shipment with id:{id} is deleted!"}
+=======
+from .Database.schemas import Shipment
+from .Database.session import sessiondep, create_tables
+from .models import ShipmentCreate, ShipmentRead, ShipmentStatus, ShipmentUpdate
+from .api.router import router
+
+
+@asynccontextmanager
+async def handler(app:FastAPI):
+    print("Server Started...")
+    await create_tables()
+    yield
+
+app = FastAPI(lifespan = handler)
+app.include_router(router)
+
+>>>>>>> Stashed changes
