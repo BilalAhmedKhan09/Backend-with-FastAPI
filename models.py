@@ -1,6 +1,6 @@
+from datetime import datetime
 from enum import Enum
 from pydantic import BaseModel, Field
-
 
 class ShipmentStatus(str, Enum):
     placed = "placed"
@@ -8,19 +8,11 @@ class ShipmentStatus(str, Enum):
     out_for_delivery = "out_for_delivery"
     delivered = "delivered"
 
-
 class BaseShipment(BaseModel):
     content: str
     weight: float = Field(le=25)
+    destination: int
 
-
-<<<<<<< Updated upstream
-class ShipmentRead(BaseShipment):
-    status: ShipmentStatus
-
-
-=======
->>>>>>> Stashed changes
 class ShipmentCreate(BaseShipment):
     pass
 
@@ -30,4 +22,5 @@ class ShipmentRead(BaseShipment):
     estimated_delivery: datetime
 
 class ShipmentUpdate(BaseModel):
-    status: ShipmentStatus
+    status: ShipmentStatus | None = None
+    estimated_delivery: datetime | None = None
