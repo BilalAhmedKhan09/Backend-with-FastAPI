@@ -1,6 +1,6 @@
 from datetime import datetime
 from enum import Enum
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, EmailStr, Field
 
 class ShipmentStatus(str, Enum):
     placed = "placed"
@@ -24,3 +24,11 @@ class ShipmentRead(BaseShipment):
 class ShipmentUpdate(BaseModel):
     status: ShipmentStatus | None = None
     estimated_delivery: datetime | None = None
+
+class BaseSeller(BaseModel):
+    name:str
+    email:EmailStr
+
+class SellerCreate(BaseSeller):
+    password:str = Field(min_length=8, max_length=72)
+    

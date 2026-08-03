@@ -1,6 +1,7 @@
 from datetime import datetime
+from pydantic import EmailStr
 from sqlmodel import Field, SQLModel
-from ..models import ShipmentStatus
+from ..api.routers.models import ShipmentStatus
 
 
 class Shipment(SQLModel, table=True):
@@ -11,3 +12,9 @@ class Shipment(SQLModel, table=True):
     status : ShipmentStatus
     destination : int
     estimated_delivery : datetime
+
+class Sellers(SQLModel,table=True):
+    id:int|None = Field(primary_key =True,default=None)
+    name:str
+    email:EmailStr
+    password_hash:str

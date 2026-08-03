@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from .Database.session import create_tables
-from .api.router import router
+from .api.routers.router import master_router
 
 
 @asynccontextmanager
@@ -11,5 +11,5 @@ async def handler(app:FastAPI):
     yield
 
 app = FastAPI(lifespan = handler)
-app.include_router(router)
+app.include_router(master_router)
 

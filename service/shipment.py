@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 from ..Database.schemas import Shipment
-from ..models import ShipmentCreate, ShipmentRead, ShipmentStatus, ShipmentUpdate
+from ..api.routers.models import ShipmentCreate, ShipmentRead, ShipmentStatus, ShipmentUpdate
 from sqlalchemy.ext.asyncio import AsyncSession
 
 class Shipment_service:
